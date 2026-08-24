@@ -1,0 +1,90 @@
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "TeleportGui"
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Parent = ScreenGui
+ToggleButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+ToggleButton.Position = UDim2.new(0.05, 0, 0.1, 0)
+ToggleButton.Size = UDim2.new(0, 100, 0, 40)
+ToggleButton.Font = Enum.Font.SourceSansBold
+ToggleButton.Text = "Menu"
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.TextSize = 16
+ToggleButton.Draggable = true
+
+local UICornerToggle = Instance.new("UICorner")
+UICornerToggle.CornerRadius = UDim.new(0, 8)
+UICornerToggle.Parent = ToggleButton
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.Position = UDim2.new(0.05, 0, 0.18, 0)
+MainFrame.Size = UDim2.new(0, 180, 0, 140)
+MainFrame.Visible = false
+MainFrame.Draggable = true
+
+local UICornerMain = Instance.new("UICorner")
+UICornerMain.CornerRadius = UDim.new(0, 10)
+UICornerMain.Parent = MainFrame
+
+local SaveButton = Instance.new("TextButton")
+SaveButton.Name = "SaveButton"
+SaveButton.Parent = MainFrame
+SaveButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+SaveButton.Position = UDim2.new(0.1, 0, 0.15, 0)
+SaveButton.Size = UDim2.new(0, 144, 0, 40)
+SaveButton.Font = Enum.Font.SourceSansBold
+SaveButton.Text = "Save Position"
+SaveButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+SaveButton.TextSize = 16
+
+local UICornerSave = Instance.new("UICorner")
+UICornerSave.CornerRadius = UDim.new(0, 8)
+UICornerSave.Parent = SaveButton
+
+local TeleportButton = Instance.new("TextButton")
+TeleportButton.Name = "TeleportButton"
+TeleportButton.Parent = MainFrame
+TeleportButton.BackgroundColor3 = Color3.fromRGB(0, 200, 100)
+TeleportButton.Position = UDim2.new(0.1, 0, 0.58, 0)
+TeleportButton.Size = UDim2.new(0, 144, 0, 40)
+TeleportButton.Font = Enum.Font.SourceSansBold
+TeleportButton.Text = "Teleport Back"
+TeleportButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+TeleportButton.TextSize = 16
+
+local UICornerTp = Instance.new("UICorner")
+UICornerTp.CornerRadius = UDim.new(0, 8)
+UICornerTp.Parent = TeleportButton
+
+ToggleButton.MouseButton1Click:Connect(function()
+	MainFrame.Visible = not MainFrame.Visible
+end)
+
+local savedCFrame = nil
+
+SaveButton.MouseButton1Click:Connect(function()
+	local player = game.Players.LocalPlayer
+	if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+		savedCFrame = player.Character.HumanoidRootPart.CFrame
+		SaveButton.Text = "Saved!"
+		task.wait(1)
+		SaveButton.Text = "Save Position"
+	end
+end)
+
+TeleportButton.MouseButton1Click:Connect(function()
+	local player = game.Players.LocalPlayer
+	if savedCFrame and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+		player.Character.HumanoidRootPart.CFrame = savedCFrame
+	else
+		TeleportButton.Text = "No Save Found!"
+		task.wait(1)
+		TeleportButton.Text = "Teleport Back"
+	end
+end)
